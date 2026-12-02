@@ -557,7 +557,7 @@ img {
 
 .values-grid {
 	display: grid;
-	grid-template-columns: 1.2fr 1fr;
+	grid-template-columns: 1fr;
 	gap: 20px;
 }
 
@@ -575,6 +575,8 @@ img {
 .icon-box {
 	width: 42px;
 	height: 42px;
+	flex-shrink: 0; /* Mencegah kotak mengecil/tergencet oleh teks di sebelahnya */
+	aspect-ratio: 1 / 1; /* Memastikan rasio tetap 1:1 persegi */
 	display: grid;
 	place-items: center;
 	border-radius: 12px;
@@ -603,8 +605,8 @@ img {
 }
 
 .value-list {
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
 	gap: 13px;
 }
 
@@ -1013,6 +1015,10 @@ img {
 
 	.value-feature {
 		min-height: 230px;
+	}
+
+	.value-list {
+		grid-template-columns: 1fr;
 	}
 
 	.about {

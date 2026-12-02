@@ -156,7 +156,10 @@
 }
 
 .about-v2-toc {
-	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px; /* Mengatur jarak antar item menu secara otomatis & konsisten */
+	padding: 18px;
 	border: 1px solid #e0eaf2;
 	border-radius: 19px;
 	background: #ffffff;
@@ -164,7 +167,7 @@
 }
 
 .about-v2-toc > p {
-	margin: 0 0 9px;
+	margin: 0 0 6px; /* Jarak tambahan dari label ke item pertama */
 	padding: 0 2px;
 	color: #69798b;
 	font-size: 11px;
@@ -174,8 +177,8 @@
 .about-v2-toc a {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	margin-top: 4px;
+	gap: 12px; /* Jarak antara angka (01) dan teks (Profil) */
+	padding: 11px 14px; /* Ruang dalam tombol lebih lega di kiri & kanan */
 	padding: 12px 11px;
 	border-radius: 10px;
 	color: #34485d;
@@ -191,15 +194,19 @@
 	font-weight: 700;
 }
 
-.about-v2-toc a:hover,
-.about-v2-toc a.about-v2-toc-active {
+.about-v2-toc a.about-v2-toc-active,
+.about-v2-toc a.about-v2-toc-active:hover {
+	color: #ffffff;
+	background: linear-gradient(110deg, #0baee0, #0087bb);
+}
+
+.about-v2-toc a:hover {
 	color: #008fc7;
 	background: #eaf7fc;
 }
 
-.about-v2-toc a.about-v2-toc-active span,
-.about-v2-toc a:hover span {
-	color: #008fc7;
+.about-v2-toc a.about-v2-toc-active span {
+	color: #ffffff;
 }
 
 .about-v2-content {
@@ -275,64 +282,70 @@
 	gap: 20px;
 }
 
-.about-v2-vision-card {
-	min-height: 355px;
+/* Gaya seragam untuk kedua kartu */
+.about-v2-vision-card,
+.about-v2-mission-card {
 	display: flex;
 	flex-direction: column;
-	justify-content: flex-end;
-	padding: 30px;
+	justify-content: flex-start;
+	padding: 28px;
+	border: 1px solid #cce7f5;
 	border-radius: 20px;
-	color: #ffffff;
-	background: linear-gradient(145deg, #12b3df, #0088b9);
-	box-shadow: 0 6px 15px rgba(0, 139, 190, 0.1);
+	background: #f2f9fc;
+	box-shadow: 0 4px 14px rgba(11, 51, 86, 0.04);
 }
 
-.about-v2-vision-icon {
-	width: 44px;
-	height: 44px;
+/* Header kartu (Ikon + Judul sejajar) */
+.about-v2-card-header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding-bottom: 16px;
+	margin-bottom: 18px;
+	border-bottom: 1px solid #dceef8;
+}
+
+.about-v2-card-icon {
+	width: 42px;
+	height: 42px;
+	flex-shrink: 0;
 	display: grid;
 	place-items: center;
-	margin-bottom: 16px;
 	border-radius: 12px;
-	background: rgba(255, 255, 255, 0.2);
+	color: #ffffff;
+	background: linear-gradient(145deg, #12b3df, #0088b9);
 }
 
-.about-v2-vision-icon svg {
-	width: 23px;
-	height: 23px;
+.about-v2-card-icon svg {
+	width: 22px;
+	height: 22px;
 	fill: none;
 	stroke: currentColor;
-	stroke-width: 1.8;
+	stroke-width: 1.9;
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
 
-.about-v2-vision-card h3 {
-	margin: 0 0 12px;
-	font-size: 24px;
-}
-
-.about-v2-vision-card p {
+.about-v2-card-header h3 {
 	margin: 0;
-	color: rgba(255, 255, 255, 0.96);
-	font-size: 14px;
-	line-height: 1.7;
+	font-size: 21px;
+	font-weight: 700;
+	color: #08253f;
 }
 
-.about-v2-mission-card {
-	padding: 24px;
-	border: 1px solid #e1eaf2;
-	border-radius: 20px;
-	background: #ffffff;
-	box-shadow: 0 5px 14px rgba(9, 44, 75, 0.05);
+/* Isi teks Visi */
+.about-v2-vision-text {
+	margin: 0;
+	color: #1e3a52;
+	font-size: 14.5px;
+	line-height: 1.75;
 }
 
+/* Daftar poin Misi */
 .about-v2-mission-card ol {
-	height: 100%;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
-	gap: 17px;
+	gap: 14px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -340,9 +353,9 @@
 
 .about-v2-mission-card li {
 	display: grid;
-	grid-template-columns: 34px minmax(0, 1fr);
+	grid-template-columns: 32px minmax(0, 1fr);
 	align-items: start;
-	gap: 14px;
+	gap: 12px;
 }
 
 .about-v2-mission-card li span {
@@ -351,17 +364,24 @@
 	display: grid;
 	place-items: center;
 	border-radius: 9px;
-	color: #008fc7;
-	background: #eaf7fc;
+	color: #0088b9;
+	background: #dff2fb;
 	font-size: 11px;
 	font-weight: 700;
 }
 
 .about-v2-mission-card li p {
-	margin: 1px 0 0;
-	color: #344b60;
+	margin: 2px 0 0;
+	color: #1e3a52;
 	font-size: 14px;
-	line-height: 1.7;
+	line-height: 1.65;
+}
+
+/* Responsif untuk layar HP/Tablet */
+@media (max-width: 768px) {
+	.about-v2-vision-grid {
+		grid-template-columns: 1fr;
+	}
 }
 
 /* =========================================================
